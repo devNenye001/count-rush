@@ -1,0 +1,96 @@
+:root {
+  --blue: #65C7F8;
+  --blue-hover: #4baee0;
+  --text-dark: #222222;
+  --text-light: #ffffff;
+  
+  /* Font Family */
+  --font-chelsea: 'Chelsea Market', system-ui, -apple-system, sans-serif;
+  
+  /* Shadows (clean, modern, no glow) */
+  --btn-shadow: 0 6px 0 #4baee0;
+  --btn-shadow-active: 0 2px 0 #4baee0;
+  --panel-shadow: 0 8px 16px rgba(0, 0, 0, 0.08);
+  --border-radius: 16px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+body {
+  font-family: var(--font-chelsea);
+  color: var(--text-dark);
+  background-color: #ffffff;
+  overflow: hidden;
+  width: 100vw;
+  height: 100vh;
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#root {
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Sound / Music Controls UI styles */
+button {
+  font-family: var(--font-chelsea);
+  cursor: pointer;
+  border: none;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+/* Transitions for Worlds */
+.world-bg {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  transition: background-color 1.5s ease-in-out;
+}
+
+.theme-clement {
+  background-color: #ffffff;
+}
+
+.theme-earth {
+  background-color: #e2f3e5; /* soft minecraft grass green blend */
+}
+
+.theme-clay {
+  background-color: #f7e6db; /* soft minecraft clay terracotta blend */
+}
+
+.theme-jungle {
+  background-color: #e2eedd; /* soft mossy jungle green blend */
+}
+
+.theme-cactus {
+  background-color: #fbf5df; /* soft desert sand yellow blend */
+}
+
+.theme-book {
+  background-color: #ebe8f5; /* soft library purple blend */
+}
+
+.theme-pumpkin {
+  background-color: #f8ece2; /* soft autumn orange blend */
+}
+

@@ -1,0 +1,572 @@
+/* App Container */
+.app-container {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 2; /* above background */
+  font-family: var(--font-chelsea);
+}
+
+/* Sound Toggle Button (Global Top Right) */
+.sound-toggle-btn {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background-color: var(--blue);
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.1s ease, background-color 0.2s;
+}
+
+.sound-toggle-btn:hover {
+  background-color: var(--blue-hover);
+}
+
+.sound-toggle-btn:active {
+  transform: scale(0.92);
+}
+
+/* Speaker Toggle Button image inside */
+.sound-toggle-img {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  filter: brightness(0) invert(1); /* make the speaker icon white to look premium */
+}
+
+/* Muted normal grey button color */
+.sound-toggle-btn.muted {
+  background-color: #888888 !important;
+}
+
+.sound-toggle-btn.muted:hover {
+  background-color: #777777 !important;
+}
+
+/* Inline status bar toggle adjustments */
+.sound-toggle-btn.inline-toggle {
+  position: static;
+  width: 38px;
+  height: 38px;
+  margin-right: 12px;
+}
+
+.sound-toggle-btn.inline-toggle .sound-toggle-img {
+  width: 20px;
+  height: 20px;
+}
+
+/* INTRO SCREEN */
+.intro-screen {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #ffffff;
+  animation: introFadeInOut 3.5s forwards;
+  cursor: pointer;
+}
+
+.intro-logo {
+  width: 85%;
+  max-width: 580px;
+  height: auto;
+}
+
+@keyframes introFadeInOut {
+  0% { opacity: 0; }
+  15% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* SCREEN WRAPPER FOR STACKING */
+.screen-content {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  pointer-events: auto;
+}
+
+/* HOME SCREEN */
+.home-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  padding: 20px;
+  text-align: center;
+  position: relative;
+  z-index: 5;
+}
+
+.home-logo-small {
+  height: 35px;
+  width: auto;
+  margin-bottom: 30px;
+}
+
+.game-title {
+  font-size: 82px;
+  color: #000000;
+  margin: 10px 0;
+  font-weight: normal;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.game-subtitle {
+  font-size: 22px;
+  color: #000000;
+  margin-bottom: 50px;
+  font-weight: normal;
+}
+
+/* Flat blue buttons - no glows, no shadows */
+.btn-primary {
+  background-color: var(--blue);
+  color: var(--text-light);
+  padding: 14px 44px;
+  font-size: 20px;
+  border-radius: 6px;
+  text-transform: uppercase;
+  font-weight: normal;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.1s ease, background-color 0.2s;
+  z-index: 20;
+}
+
+.btn-primary:hover {
+  background-color: var(--blue-hover);
+}
+
+.btn-primary:active {
+  transform: scale(0.95);
+}
+
+/* FLOATING BACKGROUND BLOCKS */
+.floating-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1; /* beneath screen-content */
+}
+
+.floating-block {
+  position: absolute;
+  width: 70px;
+  height: 70px;
+  opacity: 0.85;
+  animation: floatAround infinite linear;
+}
+
+@keyframes floatAround {
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate(30px, 40px) rotate(180deg);
+  }
+  100% {
+    transform: translate(0, 0) rotate(360deg);
+  }
+}
+
+/* HOW TO PLAY SCREEN */
+.how-to-play-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  padding: 20px;
+  position: relative;
+  z-index: 5;
+}
+
+.how-to-play-title {
+  font-size: 60px;
+  color: #000000;
+  margin-bottom: 45px;
+  text-transform: uppercase;
+  font-weight: normal;
+}
+
+.instructions-container {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  margin-bottom: 45px;
+  max-width: 550px;
+  width: 100%;
+  align-items: flex-start;
+}
+
+.instruction-item {
+  display: flex;
+  align-items: center;
+  font-size: 20px;
+  line-height: 1.4;
+  color: #000000;
+  text-align: left;
+}
+
+.instruction-icon-img {
+  width: 28px;
+  height: 28px;
+  margin-right: 20px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.instruction-text {
+  font-weight: normal;
+}
+
+/* LOADING SCREEN */
+.loading-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  background-color: #ffffff;
+}
+
+.loading-text {
+  font-size: 32px;
+  margin-bottom: 24px;
+  text-transform: uppercase;
+  color: #000;
+}
+
+.loading-container {
+  width: 320px;
+  height: 24px;
+  background-color: #ffffff;
+  border: 3px solid #000000;
+  border-radius: 4px;
+  overflow: hidden;
+  position: relative;
+}
+
+.loading-bar {
+  height: 100%;
+  background-color: var(--blue);
+  width: 0%;
+  animation: fillProgress 3s linear forwards;
+}
+
+@keyframes fillProgress {
+  0% { width: 0%; }
+  100% { width: 100%; }
+}
+
+/* GAME BOARD SCREEN */
+.game-screen {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  z-index: 5;
+}
+
+/* TOP STATUS BAR */
+.status-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px 30px;
+  width: 100%;
+  z-index: 10;
+}
+
+.hearts-container {
+  display: flex;
+  gap: 6px;
+}
+
+.heart-icon {
+  width: 32px;
+  height: auto;
+  object-fit: contain;
+}
+
+.heart-icon.lost {
+  opacity: 0.35;
+}
+
+/* Center score-stats HUD */
+.game-hud-center {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  font-size: 20px;
+  color: #000;
+}
+
+.combo-text {
+  color: #ff9800;
+}
+
+/* Clean top-right display for target / coins */
+.game-hud-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 20px;
+  color: #000;
+}
+
+.hud-coin-container {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hud-coin-icon {
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
+}
+
+/* PLAY FIELD */
+.play-field {
+  flex: 1;
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+/* GAME BLOCK ELEMENT */
+.game-block {
+  position: absolute;
+  width: 82px;
+  height: 82px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  transition: transform 0.1s ease;
+}
+
+.game-block:active {
+  transform: scale(0.92) !important;
+}
+
+.block-number {
+  font-size: 28px;
+  color: #000000;
+  font-weight: normal;
+  /* Clean high contrast text border */
+  text-shadow: 
+    1.5px 1.5px 0px #ffffff, 
+    -1.5px -1.5px 0px #ffffff, 
+    1.5px -1.5px 0px #ffffff, 
+    -1.5px 1.5px 0px #ffffff;
+  pointer-events: none;
+}
+
+/* Bomb Exploded animation state */
+.game-block.boom-effect {
+  animation: boomShake 0.5s ease-out forwards;
+}
+
+@keyframes boomShake {
+  0% { transform: scale(1.3) rotate(0deg); }
+  15% { transform: scale(1.4) rotate(-12deg); }
+  30% { transform: scale(1.4) rotate(12deg); }
+  45% { transform: scale(1.3) rotate(-6deg); }
+  60% { transform: scale(1.2) rotate(6deg); }
+  75% { transform: scale(1.1) rotate(-3deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+
+/* CONTINUE POP-UP */
+.modal-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 200;
+}
+
+.continue-modal {
+  background: #ffffff;
+  border: 4px solid #000000;
+  border-radius: 12px;
+  padding: 32px;
+  text-align: center;
+  max-width: 380px;
+  width: 90%;
+  animation: scaleIn 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.2);
+}
+
+.continue-title {
+  font-size: 26px;
+  color: #000000;
+  margin-bottom: 20px;
+  font-weight: normal;
+}
+
+.continue-cost {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 24px;
+  color: #000;
+  margin-bottom: 30px;
+}
+
+.continue-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.btn-secondary {
+  background-color: #e0e0e0;
+  color: #000000;
+  padding: 12px;
+  font-size: 18px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.1s ease;
+}
+
+.btn-secondary:hover {
+  background-color: #d2d2d2;
+}
+
+.btn-secondary:active {
+  transform: scale(0.96);
+}
+
+/* GAME OVER SCREEN */
+.game-over-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  padding: 20px;
+  text-align: center;
+  position: relative;
+  z-index: 5;
+}
+
+.game-over-title {
+  font-size: 74px;
+  color: #000000;
+  margin-bottom: 30px;
+  text-transform: uppercase;
+  font-weight: normal;
+}
+
+.game-over-stats {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 40px;
+}
+
+.stat-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 26px;
+  color: #000000;
+  font-weight: normal;
+}
+
+/* Animation helpers */
+@keyframes scaleIn {
+  0% { transform: scale(0.85); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 600px) {
+  .game-title {
+    font-size: 52px;
+  }
+  .how-to-play-title, .game-over-title {
+    font-size: 40px;
+  }
+  .game-subtitle {
+    font-size: 18px;
+    margin-bottom: 30px;
+  }
+  .btn-primary {
+    padding: 12px 36px;
+    font-size: 18px;
+  }
+  .instructions-container {
+    gap: 20px;
+    margin-bottom: 35px;
+  }
+  .instruction-item {
+    font-size: 16px;
+  }
+  .instruction-icon-img {
+    width: 24px;
+    height: 24px;
+    margin-right: 12px;
+  }
+  .game-block {
+    width: 68px;
+    height: 68px;
+  }
+  .block-number {
+    font-size: 22px;
+  }
+  .heart-icon {
+    width: 26px;
+  }
+  .hud-item {
+    font-size: 16px;
+  }
+  .hud-coin-icon {
+    width: 22px;
+    height: 22px;
+  }
+}
